@@ -109,8 +109,11 @@ def build_dashboard(campus, graph, schedule, bookings):
 
     # Room check: best order to visit a list of rooms.
     check_start = widgets.Combobox(options=places, value="BC", description="Start", layout=wide)
+    # Pre-select rooms in different buildings, skipping any that are not in the data.
+    sample_round = [code for code in ("GN 204", "BC 210", "EAS 222", "BU 430")
+                    if code in campus.all_room_codes()]
     rooms_to_check = widgets.SelectMultiple(options=sorted(campus.all_room_codes()),
-                                            value=["GN 303", "BC 210", "EAS 222", "BC 430"],
+                                            value=sample_round,
                                             description="Rooms", rows=8)
     check_button = widgets.Button(description="Plan round", button_style="primary")
     check_output = widgets.Output()

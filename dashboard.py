@@ -82,6 +82,7 @@ def build_dashboard(campus, graph, schedule, bookings):
     destination = widgets.Combobox(options=places, value="EAS 330", description="To", layout=wide)
     nav_elevator = widgets.Checkbox(description="Elevator only (no stairs)")
     nav_button = widgets.Button(description="Find route", button_style="primary")
+    swap_button = widgets.Button(description="Swap", icon="exchange", tooltip="Reverse the route")
     nav_output = widgets.Output()
 
     def show_route():
@@ -91,9 +92,14 @@ def build_dashboard(campus, graph, schedule, bookings):
         plot_route(route, campus, graph)
         plt.show()
 
+    def swap_places(_button):
+        """Swap the From and To boxes so the route runs the other way."""
+        origin.value, destination.value = destination.value, origin.value
+
     nav_button.on_click(make_handler(nav_output, show_route))
+    swap_button.on_click(swap_places)
     navigate = widgets.VBox([widgets.HBox([origin, destination]),
-                             widgets.HBox([nav_elevator, nav_button]), nav_output])
+                             widgets.HBox([nav_elevator, swap_button, nav_button]), nav_output])
 
     # My week: check every class transition in the loaded schedule.
     week_elevator = widgets.Checkbox(description="Elevator only (no stairs)")

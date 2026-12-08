@@ -83,11 +83,17 @@ def build_dashboard(campus, graph, schedule, bookings):
     nav_elevator = widgets.Checkbox(description="Elevator only (no stairs)")
     nav_button = widgets.Button(description="Find route", button_style="primary")
     swap_button = widgets.Button(description="Swap", icon="exchange", tooltip="Reverse the route")
+    nav_summary = widgets.HTML()  # one-line summary shown above the directions
     nav_output = widgets.Output()
 
     def show_route():
         """Find and draw the route between the two chosen places."""
+        nav_summary.value = ""  # cleared first, so an error never leaves an old summary showing
         route = route_between(campus, graph, chosen(origin), chosen(destination), nav_elevator.value)
+        mode = "elevator only" if nav_elevator.value else "stairs allowed"
+        nav_summary.value = (f"<b style='font-size:15px'>{format_duration(route.total_seconds)}</b>"
+                             f" &middot; about {route.distance_m:.0f} m"
+                             f" &middot; {route.floors_climbed} floor(s) up &middot; {mode}")
         print(route)
         plot_route(route, campus, graph)
         plt.show()
@@ -99,7 +105,8 @@ def build_dashboard(campus, graph, schedule, bookings):
     nav_button.on_click(make_handler(nav_output, show_route))
     swap_button.on_click(swap_places)
     navigate = widgets.VBox([widgets.HBox([origin, destination]),
-                             widgets.HBox([nav_elevator, swap_button, nav_button]), nav_output])
+                             widgets.HBox([nav_elevator, swap_button, nav_button]),
+                             nav_summary, nav_output])
 
     # My week: check every class transition in the loaded schedule.
     week_elevator = widgets.Checkbox(description="Elevator only (no stairs)")

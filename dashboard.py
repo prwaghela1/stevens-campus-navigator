@@ -38,6 +38,18 @@ def make_handler(output, action):
     return handler
 
 
+def place_labels(campus):
+    """
+    Map what the dropdowns show to what the navigator understands.
+
+    Buildings are listed by full name with their code, e.g. 'Babbio Center (BC)';
+    rooms are listed by code, e.g. 'BC 104'.
+    """
+    labels = {f"{building.name} ({code})": code for code, building in sorted(campus.buildings.items())}
+    labels.update({code: code for code in sorted(campus.all_room_codes())})
+    return labels
+
+
 def build_dashboard(campus, graph, schedule, bookings):
     """
     Build the four-tab dashboard.
@@ -53,11 +65,20 @@ def build_dashboard(campus, graph, schedule, bookings):
     """
     import ipywidgets as widgets  # imported here so the other modules work without it
 
-    places = sorted(campus.buildings) + sorted(campus.all_room_codes())
-    wide = widgets.Layout(width="260px")
+    labels = place_labels(campus)
+    places = list(labels)
+    wide = widgets.Layout(width="360px")
+
+    def chosen(box):
+        """Turn a dropdown's text into a place the navigator understands; typed text passes through."""
+        return labels.get(box.value.strip(), box.value)
+
+    def label_of(code):
+        """Return the dropdown text for a building or room code."""
+        return next((label for label, place in labels.items() if place == code), code)
 
     # Navigate: route between any two buildings or rooms.
-    origin = widgets.Combobox(options=places, value="BC", description="From", layout=wide)
+    origin = widgets.Combobox(options=places, value=label_of("BC"), description="From", layout=wide)
     destination = widgets.Combobox(options=places, value="EAS 330", description="To", layout=wide)
     nav_elevator = widgets.Checkbox(description="Elevator only (no stairs)")
     nav_button = widgets.Button(description="Find route", button_style="primary")
@@ -65,7 +86,7 @@ def build_dashboard(campus, graph, schedule, bookings):
 
     def show_route():
         """Find and draw the route between the two chosen places."""
-        route = route_between(campus, graph, origin.value, destination.value, nav_elevator.value)
+        route = route_between(campus, graph, chosen(origin), chosen(destination), nav_elevator.value)
         print(route)
         plot_route(route, campus, graph)
         plt.show()
@@ -92,13 +113,13 @@ def build_dashboard(campus, graph, schedule, bookings):
     # Free rooms: empty classrooms nearest to the student right now.
     day = widgets.Dropdown(options=DAYS, value="Mon", description="Day")
     at = widgets.Text(value="10:00", description="Time", placeholder="14:30", layout=wide)
-    near = widgets.Combobox(options=places, value="GN", description="I'm at", layout=wide)
+    near = widgets.Combobox(options=places, value=label_of("GN"), description="I'm at", layout=wide)
     free_button = widgets.Button(description="Find free rooms", button_style="primary")
     free_output = widgets.Output()
 
     def show_free_rooms():
         """List free classrooms nearest to the chosen place."""
-        table = free_rooms(bookings, campus, graph, day.value, at.value, near.value)
+        table = free_rooms(bookings, campus, graph, day.value, at.value, chosen(near))
         if table.empty:
             print("No free classrooms at that time.")
         else:
@@ -108,7 +129,7 @@ def build_dashboard(campus, graph, schedule, bookings):
     free = widgets.VBox([widgets.HBox([day, at, near]), free_button, free_output])
 
     # Room check: best order to visit a list of rooms.
-    check_start = widgets.Combobox(options=places, value="BC", description="Start", layout=wide)
+    check_start = widgets.Combobox(options=places, value=label_of("BC"), description="Start", layout=wide)
     # Pre-select rooms in different buildings, skipping any that are not in the data.
     sample_round = [code for code in ("GN 204", "BC 210", "EAS 222", "BU 430")
                     if code in campus.all_room_codes()]
@@ -120,7 +141,7 @@ def build_dashboard(campus, graph, schedule, bookings):
 
     def show_plan():
         """Plan and draw the room-check round."""
-        plan = plan_room_check(campus, graph, check_start.value, list(rooms_to_check.value))
+        plan = plan_room_check(campus, graph, chosen(check_start), list(rooms_to_check.value))
         print("Visit in this order:", " → ".join(plan.order))
         print(f"Total walking: {format_duration(plan.route.total_seconds)} "
               f"(saves {format_duration(plan.saved_seconds)} over the listed order)\n")

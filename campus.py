@@ -17,7 +17,7 @@ from data_io import read_table
 from errors import InvalidRoomCodeError, UnknownLocationError, UnknownRoomError
 
 # Letters for the building, optional space or dash, then a 3-4 digit room number.
-ROOM_CODE_PATTERN = re.compile(r"^\s*([A-Za-z]{1,4})\s*-?\s*(\d{3,4})\s*$")
+ROOM_CODE_PATTERN = re.compile(r"^\s*([A-Za-z]{1,4})\s*-?\s*(\d{3,4})([A-Za-z]?)\s*$")
 
 
 def parse_room_code(code):
@@ -47,8 +47,9 @@ def parse_room_code(code):
             f"'{code}' is not a room code. Use a building and number, like 'EAS 330'.")
 
     building = match.group(1).upper()
-    number = match.group(2)
-    floor = int(number[:-2])
+    digits = match.group(2)
+    floor = int(digits[:-2])
+    number = digits + match.group(3).upper()
     return building, floor, f"{building} {number}"
 
 

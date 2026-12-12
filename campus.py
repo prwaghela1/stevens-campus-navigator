@@ -123,7 +123,7 @@ class Floor:
 class Building:
     """A campus building made of floors (composition: Building has Floor objects)."""
 
-    def __init__(self, code, name, floor_count, x, y):
+    def __init__(self, code, name, floor_count, x, y, lowest_floor=1):
         """
         Create a building with empty floors.
 
@@ -133,11 +133,13 @@ class Building:
             floor_count (int): Number of floors.
             x (float): East position of the main entrance, in metres.
             y (float): North position of the main entrance, in metres.
+            lowest_floor (int): Lowest floor number, 0 for a basement.
         """
         self.code = code.upper()
         self.name = name
         self.position = (float(x), float(y))  # tuple: coordinates never change
-        self.floors = {number: Floor(number) for number in range(1, int(floor_count) + 1)}
+        first = int(lowest_floor)
+        self.floors = {number: Floor(number) for number in range(first, first + int(floor_count))}
 
     def add_room(self, room):
         """Place a Room on the correct floor of this building."""
@@ -190,7 +192,8 @@ class Campus:
         campus = cls()
         buildings = read_table(buildings_file, ("code", "name", "floors", "x", "y"))
         for row in buildings.itertuples(index=False):
-            campus.add_building(Building(row.code, row.name, row.floors, row.x, row.y))
+            campus.add_building(Building(row.code, row.name, row.floors, row.x, row.y,
+                                         getattr(row, "lowest_floor", 1)))
 
         rooms = read_table(rooms_file, ("room_code", "node_id", "capacity"))
         for row in rooms.itertuples(index=False):

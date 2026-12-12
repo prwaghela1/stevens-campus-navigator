@@ -86,9 +86,9 @@ class Route:
     @property
     def floors_climbed(self):
         """Number of floors gone up along the route."""
-        floors = [self.graph.location(node).floor for node in self.path]
-        return sum(max(0, b - a) for a, b in zip(floors, floors[1:])
-                   if a > 0 and b > 0)  # floor 0 marks outdoor points
+        stops = [self.graph.location(node) for node in self.path]
+        return sum(max(0, b.floor - a.floor) for a, b in zip(stops, stops[1:])
+                   if a.kind != "outdoor" and b.kind != "outdoor")
 
     def directions(self):
         """

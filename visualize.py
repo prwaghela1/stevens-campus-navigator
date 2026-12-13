@@ -85,15 +85,14 @@ def plot_route(route, campus, graph, ax=None, title=None):
     ax.scatter(*points[-1], s=90, color="#e63946", edgecolor="white", zorder=7, label="End")
 
     # Collect the floor changes in each building, e.g. {'BC': ['1→2', '2→4']}.
-    floors = [graph.location(node).floor for node in route.path]
-    indoor = [graph.location(node).kind != "outdoor" for node in route.path]
+    floors = [graph.location(node).floor for node in route.path]  # 0 = outdoors
     changes = {}
     i = 1
     while i < len(floors):
-        if floors[i] != floors[i - 1] and indoor[i] and indoor[i - 1]:
+        if floors[i] != floors[i - 1] and floors[i] > 0 and floors[i - 1] > 0:
             first = i - 1
             # Skip ahead to the last floor of this run of stairs or elevator legs.
-            while i + 1 < len(floors) and floors[i + 1] != floors[i] and indoor[i + 1]:
+            while i + 1 < len(floors) and floors[i + 1] != floors[i] and floors[i + 1] > 0:
                 i += 1
             building = graph.location(route.path[i]).building
             changes.setdefault(building, []).append(f"{floors[first]}→{floors[i]}")

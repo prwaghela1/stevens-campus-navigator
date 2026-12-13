@@ -81,6 +81,44 @@ Built-in modules used: `heapq`, `collections` (`deque`), `datetime`, `re`, `path
 registered in step 4 below as **"Python 3.14 (campus-nav)"**.
 
 ## How to install and run (Windows or Mac)
+### Windows Installation Verification
+
+**Test date:** December 13, 2026
+
+**System:** Windows  
+**Python version:** 3.11.4  
+**pytest version:** 9.2.0
+
+The project was tested using Python and pytest on Windows.
+
+**Test command:**
+
+`python -m pytest -v`
+
+**Result:** All 3 available tests passed successfully.
+
+The passing tests verify:
+- Support for room codes with letter suffixes.
+- Support for basement room codes.
+- Support for buildings with floor 0.
+
+**Current limitations:**
+
+The following files are not yet included in the repository:
+
+- `data/buildings.csv`
+- `data/locations.csv`
+- `data/connections.csv`
+- `data/room_bookings.csv`
+- `main.ipynb`
+
+These files are needed for the complete application and notebook demonstration.
+
+The Conda-based installation has not been verified because the `conda` command is unavailable in the tested PowerShell environment.
+
+The current README references 34 passing tests, but the repository presently contains only 3 tests.
+
+The complete application should be tested again after the remaining project files become available.
 
 These steps use Anaconda. If you prefer plain Python, see the pip option at the end of this section.
 

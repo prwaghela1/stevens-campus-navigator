@@ -16,8 +16,44 @@ import re
 from data_io import read_table
 from errors import InvalidRoomCodeError, UnknownLocationError, UnknownRoomError
 
+
+
+# Full building names mapped to their abbreviated building codes.
+BUILDING_ALIASES = {
+    "BABBIO CENTER": "BC",
+    "BABBIO": "BC",
+    "BURCHARD": "BU",
+    "EDWIN A. STEVENS": "EAS",
+    "EDWIN A STEVENS": "EAS",
+    "GATEWAY NORTH": "GN",
+    "GATEWAY SOUTH": "GS",
+}
+
+
+
 # Letters for the building, optional space or dash, then a 3-4 digit room number.
 ROOM_CODE_PATTERN = re.compile(r"^\s*([A-Za-z]{1,4})\s*-?\s*(\d{3,4})([A-Za-z]?)\s*$")
+
+
+def expand_building_alias(code):
+    """
+    Replace a full building name at the beginning of a room
+    code with its corresponding abbreviated building code.
+
+    For example, 'Babbio 104' becomes 'BC 104'.
+    """
+    text = code.strip().upper()
+
+    # Check longer building names first to avoid partial matches.
+    for name in sorted(BUILDING_ALIASES, key=len, reverse=True):
+        if text.startswith(name + " "):
+            return BUILDING_ALIASES[name] + text[len(name):]
+
+    # Return the original code if no building alias is found.
+    return code
+
+
+
 
 
 def parse_room_code(code):
@@ -40,6 +76,9 @@ def parse_room_code(code):
     """
     if not isinstance(code, str):
         raise TypeError(f"Room code must be text, got {type(code).__name__}")
+
+
+    code = expand_building_alias(code)
 
     match = ROOM_CODE_PATTERN.match(code)
     if match is None:

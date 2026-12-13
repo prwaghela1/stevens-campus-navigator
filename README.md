@@ -17,17 +17,17 @@ the same graph to answer the questions students and staff ask every day.
 
 ### Functionalities
 
-| Feature | What it does |
-| --- | --- |
-| Route finder | From a building (`BC`) or room (`GN 204`) to any room (`EAS 330`): fastest route, turn-by-turn directions, walking time, distance, and floors climbed. When a building has several doors, the fastest one is chosen. |
-| Elevator-only mode | Removes stairs from the search, for students with mobility needs or carrying equipment. |
-| Route map | Draws the route on a campus map, marking the start, the end, and every floor change. |
-| "Can I make it?" schedule check | Loads a weekly schedule and flags each class change as OK, Tight (less than 3 minutes spare), or Can't make it. |
-| Free rooms near me | Lists classrooms with no class at a given day and time, nearest first, with the time the next class starts. |
-| Room-check planner | For staff who check a list of classrooms: orders the rooms to minimise walking and reports the time saved over the listed order. |
-| Closures | Any connection can be closed (construction, a locked door). Routes are recomputed around it, or the program explains that no route exists. |
-| Reports | Saves a route and a schedule check as text files in `output/`. |
-| Dashboard | An interactive notebook dashboard (ipywidgets) with Navigate, My week, Free rooms, and Room check tabs. |
+| Feature                         | What it does                                                                                                                                                                                                         |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Route finder                    | From a building (`BC`) or room (`GN 204`) to any room (`EAS 330`): fastest route, turn-by-turn directions, walking time, distance, and floors climbed. When a building has several doors, the fastest one is chosen. |
+| Elevator-only mode              | Removes stairs from the search, for students with mobility needs or carrying equipment.                                                                                                                              |
+| Route map                       | Draws the route on a campus map, marking the start, the end, and every floor change.                                                                                                                                 |
+| "Can I make it?" schedule check | Loads a weekly schedule and flags each class change as OK, Tight (less than 3 minutes spare), or Can't make it.                                                                                                      |
+| Free rooms near me              | Lists classrooms with no class at a given day and time, nearest first, with the time the next class starts.                                                                                                          |
+| Room-check planner              | For staff who check a list of classrooms: orders the rooms to minimise walking and reports the time saved over the listed order.                                                                                     |
+| Closures                        | Any connection can be closed (construction, a locked door). Routes are recomputed around it, or the program explains that no route exists.                                                                           |
+| Reports                         | Saves a route and a schedule check as text files in `output/`.                                                                                                                                                       |
+| Dashboard                       | An interactive notebook dashboard (ipywidgets) with Navigate, My week, Free rooms, and Room check tabs.                                                                                                              |
 
 ## Project file and module structure
 
@@ -65,15 +65,15 @@ stevens-campus-navigator/
 
 ## Dependencies and environment
 
-| Item | Version |
-| --- | --- |
-| Python | 3.14 (tested on 3.14.6; 3.12 and 3.13 also work) |
-| pandas | 2.2 or newer: loads and filters every CSV, builds result tables |
-| NumPy | 2.0 or newer: 3D positions, straight-line distance estimates for A*, route distances |
-| matplotlib | 3.9 or newer: campus map, route map, schedule chart |
-| ipywidgets | 8.1 or newer: the interactive dashboard |
-| notebook, ipykernel | Jupyter Notebook 7 and the kernel |
-| pytest | 8 or newer: the test suite |
+| Item                | Version                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| Python              | 3.14 (tested on 3.14.6; 3.12 and 3.13 also work)                                      |
+| pandas              | 2.2 or newer: loads and filters every CSV, builds result tables                       |
+| NumPy               | 2.0 or newer: 3D positions, straight-line distance estimates for A\*, route distances |
+| matplotlib          | 3.9 or newer: campus map, route map, schedule chart                                   |
+| ipywidgets          | 8.1 or newer: the interactive dashboard                                               |
+| notebook, ipykernel | Jupyter Notebook 7 and the kernel                                                     |
+| pytest              | 8 or newer: the test suite                                                            |
 
 Built-in modules used: `heapq`, `collections` (`deque`), `datetime`, `re`, `pathlib`, `typing`, `math`.
 
@@ -183,74 +183,82 @@ python -m ipykernel install --user --name campus-nav --display-name "Python 3.14
 
 Then continue from step 5.
 
-## Data source
+## Data Sources
 
-All data is in `data/` and was collected by the group for this project. No outside dataset is used.
+The Stevens Campus Navigator uses building locations, classroom
+information, building layouts, and estimated walking times to
+calculate routes between classrooms on campus.
 
-- **Buildings, entrances, stairs, elevators, and indoor walking times:** from first-hand knowledge of
-  these buildings (classroom rounds for Stevens Classroom Management). Details and assumptions are in
-  [`docs/building_layouts.md`](docs/building_layouts.md).
-- **Classrooms and seat counts:** the Classroom Management list of classrooms, 39 rooms in Babbio Center,
-  Burchard, Edwin A. Stevens Hall, and Gateway North and South.
-- **Outdoor walking times between buildings:** TODO (Joseph): how they were measured; see
-  `docs/data_collection.md`.
-- **Student schedule and room bookings:** TODO: describe once added.
+Preliminary walking-time estimates between campus buildings were
+prepared by Joseph Sayers with AI assistance and organized in
+`data/collection/walking_times.xlsx`. These estimates account for
+approximate walking distances and typical pedestrian walking speeds.
+Actual travel times may vary depending on pedestrian traffic,
+crosswalks, building entrances, and individual walking pace.
+
+Building layouts and in-building travel information were provided
+by Pratham Waghela based on his knowledge of campus classrooms
+and building configurations.
+
+Additional information about the walking-time estimation methodology
+and its limitations can be found in
+[Data Collection Documentation](docs/data_collection.md).
 
 ## How the requirements are met
 
 ### Part 1
 
-| # | Requirement | Where |
-| --- | --- | --- |
-| 1 | Two related classes | `campus.py`: `Campus` has `Building` objects, `Building` has `Floor` objects, `Floor` has `Room` objects (composition). `routing.Route` and `graph.CampusGraph` are also full classes with logic. |
-| 2 | Two functions | `routing.shortest_route()` (A* search), `schedule.check_schedule()`, `schedule.free_rooms()`, `planner.plan_room_check()`, `campus.parse_room_code()` |
-| 3 | Two advanced libraries | pandas (`data_io.read_table`, schedule and free-room tables), NumPy (`graph.position`, `graph.estimate_seconds` for the A* estimate, `Route.distance_m`), matplotlib (`visualize.py`) |
-| 4 | Exceptions and Pytest | Custom errors in `errors.py`. Handled cases: invalid room code (`InvalidRoomCodeError`), unknown room (`UnknownRoomError`), missing or malformed file (`DataLoadError`), unreachable destination (`NoRouteError`), wrong input type (`TypeError`), bad times in a schedule file. See notebook section 5 and `dashboard.make_handler`. 34 Pytest tests in `tests/`. |
-| 5 | Data I/O | Reads six CSV files (`data_io.read_table`, `Campus.from_csv`, `CampusGraph.from_csv`, `schedule.load_meetings`); writes reports (`data_io.write_report`, notebook section 9). |
-| 6 | Loops and if statements | `for` loops when loading data and checking schedules; `while` loops in `shortest_route`, `reachable_from`, `plan_room_check`, `Route.directions`; `if` statements for validation, accessibility filtering, and status decisions. |
-| 7 | Mutable and immutable types | Mutable: dict (`CampusGraph.adjacency`), list (`Route.path`), set (`CampusGraph.closed`, visited sets). Immutable: tuple (`Building.position`, `Location` and `Meeting` NamedTuples), str (room codes), int/float (times, floors). |
-| 8 | `__str__` and operator overloading | `__str__` on `Room`, `Floor`, `Building`, `Campus`, `CampusGraph`, `Route`. `Route.__add__` joins routes (notebook section 4); also `__len__`, `__eq__`, `__contains__`. |
-| 9 | Docstrings, headers, comments | Every module starts with a header docstring; every class and function has a docstring directly under its definition; comments explain design decisions. |
-| 10 | `__name__` | Every module has an `if __name__ == "__main__":` self-check that runs only when the file is run directly, not when it is imported by the notebook. |
+| #   | Requirement                        | Where                                                                                                                                                                                                                                                                                                                                                              |
+| --- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | Two related classes                | `campus.py`: `Campus` has `Building` objects, `Building` has `Floor` objects, `Floor` has `Room` objects (composition). `routing.Route` and `graph.CampusGraph` are also full classes with logic.                                                                                                                                                                  |
+| 2   | Two functions                      | `routing.shortest_route()` (A\* search), `schedule.check_schedule()`, `schedule.free_rooms()`, `planner.plan_room_check()`, `campus.parse_room_code()`                                                                                                                                                                                                             |
+| 3   | Two advanced libraries             | pandas (`data_io.read_table`, schedule and free-room tables), NumPy (`graph.position`, `graph.estimate_seconds` for the A\* estimate, `Route.distance_m`), matplotlib (`visualize.py`)                                                                                                                                                                             |
+| 4   | Exceptions and Pytest              | Custom errors in `errors.py`. Handled cases: invalid room code (`InvalidRoomCodeError`), unknown room (`UnknownRoomError`), missing or malformed file (`DataLoadError`), unreachable destination (`NoRouteError`), wrong input type (`TypeError`), bad times in a schedule file. See notebook section 5 and `dashboard.make_handler`. 34 Pytest tests in `tests/`. |
+| 5   | Data I/O                           | Reads six CSV files (`data_io.read_table`, `Campus.from_csv`, `CampusGraph.from_csv`, `schedule.load_meetings`); writes reports (`data_io.write_report`, notebook section 9).                                                                                                                                                                                      |
+| 6   | Loops and if statements            | `for` loops when loading data and checking schedules; `while` loops in `shortest_route`, `reachable_from`, `plan_room_check`, `Route.directions`; `if` statements for validation, accessibility filtering, and status decisions.                                                                                                                                   |
+| 7   | Mutable and immutable types        | Mutable: dict (`CampusGraph.adjacency`), list (`Route.path`), set (`CampusGraph.closed`, visited sets). Immutable: tuple (`Building.position`, `Location` and `Meeting` NamedTuples), str (room codes), int/float (times, floors).                                                                                                                                 |
+| 8   | `__str__` and operator overloading | `__str__` on `Room`, `Floor`, `Building`, `Campus`, `CampusGraph`, `Route`. `Route.__add__` joins routes (notebook section 4); also `__len__`, `__eq__`, `__contains__`.                                                                                                                                                                                           |
+| 9   | Docstrings, headers, comments      | Every module starts with a header docstring; every class and function has a docstring directly under its definition; comments explain design decisions.                                                                                                                                                                                                            |
+| 10  | `__name__`                         | Every module has an `if __name__ == "__main__":` self-check that runs only when the file is run directly, not when it is imported by the notebook.                                                                                                                                                                                                                 |
 
 ### Part 2 (8 components)
 
-| Component | Where |
-| --- | --- |
-| Comprehension | Set comprehension in `Campus.all_room_codes`, dict comprehension in `Building.__init__` and `plan_room_check`, list comprehension in `CampusGraph.entrances` |
-| Built-in modules | `heapq` (priority queue for A*), `collections.deque`, `datetime`, `re` (room-code pattern) |
-| Generator | `Route.directions()` yields one instruction at a time; `CampusGraph.neighbors()` and `Building.rooms()` are generators |
-| Special functions | `zip` (pairing consecutive classes and route legs), `lambda` (sort key in `check_schedule`) |
-| Set operations | Set difference for free rooms (`all rooms - occupied`) and for missing CSV columns |
-| Recursion | `routing.rebuild_path()` rebuilds the route from the search's predecessor map |
-| Closure | `dashboard.make_handler()` returns a button handler that remembers its output area and action |
-| Linear data structure | Queue (`deque`) in `CampusGraph.reachable_from` (breadth-first search) and `planner.build_tour` |
+| Component             | Where                                                                                                                                                        |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Comprehension         | Set comprehension in `Campus.all_room_codes`, dict comprehension in `Building.__init__` and `plan_room_check`, list comprehension in `CampusGraph.entrances` |
+| Built-in modules      | `heapq` (priority queue for A\*), `collections.deque`, `datetime`, `re` (room-code pattern)                                                                  |
+| Generator             | `Route.directions()` yields one instruction at a time; `CampusGraph.neighbors()` and `Building.rooms()` are generators                                       |
+| Special functions     | `zip` (pairing consecutive classes and route legs), `lambda` (sort key in `check_schedule`)                                                                  |
+| Set operations        | Set difference for free rooms (`all rooms - occupied`) and for missing CSV columns                                                                           |
+| Recursion             | `routing.rebuild_path()` rebuilds the route from the search's predecessor map                                                                                |
+| Closure               | `dashboard.make_handler()` returns a button handler that remembers its output area and action                                                                |
+| Linear data structure | Queue (`deque`) in `CampusGraph.reachable_from` (breadth-first search) and `planner.build_tour`                                                              |
 
 ### Grading rubric
 
-| Rubric item | How it is addressed |
-| --- | --- |
-| Program correctness | `test_astar_matches_full_dijkstra` checks every room-to-room route against an exhaustive search; edge cases (closures, bad input, missing files) are tested and shown in notebook section 5. |
-| Code structure | `main.ipynb` only calls functions; all logic is in 9 modules with one job each. |
-| Names and formatting | PEP 8 names (`snake_case` functions, `CapWords` classes, `UPPER_CASE` constants). |
-| Documentation | Module headers, docstrings, and comments throughout; this README. |
-| Logical flow | Data loading → graph → routing → features → visualisation → dashboard, each building on the last. |
+| Rubric item          | How it is addressed                                                                                                                                                                          |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Program correctness  | `test_astar_matches_full_dijkstra` checks every room-to-room route against an exhaustive search; edge cases (closures, bad input, missing files) are tested and shown in notebook section 5. |
+| Code structure       | `main.ipynb` only calls functions; all logic is in 9 modules with one job each.                                                                                                              |
+| Names and formatting | PEP 8 names (`snake_case` functions, `CapWords` classes, `UPPER_CASE` constants).                                                                                                            |
+| Documentation        | Module headers, docstrings, and comments throughout; this README.                                                                                                                            |
+| Logical flow         | Data loading → graph → routing → features → visualisation → dashboard, each building on the last.                                                                                            |
 
 ## Group members
 
-| Name | Email | Stevens ID |
-| --- | --- | --- |
-| Pratham Waghela | pwaghela@stevens.edu | 20039631 |
-| Sanat Kandalkar | skandalk@stevens.edu | 20041780 |
-| Joseph Sayers | jsayers@stevens.edu | 20019983 |
+| Name            | Email                | Stevens ID |
+| --------------- | -------------------- | ---------- |
+| Pratham Waghela | pwaghela@stevens.edu | 20039631   |
+| Sanat Kandalkar | skandalk@stevens.edu | 20041780   |
+| Joseph Sayers   | jsayers@stevens.edu  | 20019983   |
 
 ## Contributions
 
-| Member | Main contributions |
-| --- | --- |
-| Pratham Waghela | TODO |
-| Sanat Kandalkar | TODO |
-| Joseph Sayers | TODO |
+| Member          | Main contributions |
+| --------------- | ------------------ |
+| Pratham Waghela | TODO               |
+| Sanat Kandalkar | TODO               |
+| Joseph Sayers   | TODO               |
 
 ## Project Video
 

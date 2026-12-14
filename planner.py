@@ -103,7 +103,7 @@ if __name__ == "__main__":
     campus = Campus.from_csv()
     graph = CampusGraph.from_csv()
     plan = plan_room_check(campus, graph, "BC",
-                           ["GN 303", "BC 210", "EAS 222", "BC 430", "GS 116", "EAS 330"])
+                           ["GN 204", "BC 210", "EAS 222", "BU 430", "GS 021", "EAS 330"])
     print("Order:", " -> ".join(plan.order))
     print("Time:", format_duration(plan.route.total_seconds),
           "| saved", format_duration(plan.saved_seconds), "vs. the listed order")

@@ -198,4 +198,4 @@ if __name__ == "__main__":
     # Self-check: load the graph and confirm every location can be reached.
     graph = CampusGraph.from_csv()
     print(graph)
-    print("Reachable from Babbio entrance:", len(graph.reachable_from("BC_ENT")), "of", len(graph))
+    print("Reachable from Babbio entrance:", len(graph.reachable_from(graph.entrances("BC")[0])), "of", len(graph))

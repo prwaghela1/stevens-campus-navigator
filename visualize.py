@@ -6,7 +6,8 @@ Project : Stevens Campus Navigator
 Course  : AAI/CPE/EE 551, Fall 2026, Stevens Institute of Technology
 Team    : Pratham Waghela, Sanat Kandalkar, Joseph Sayers
 
-Coordinates are metres east (x) and north (y) of the Babbio Center entrance.
+Coordinates are metres from the Babbio Center entrance, laid out from the
+walking times between buildings (a schematic, not a surveyed map).
 Building outlines are drawn from the positions of the locations inside each
 building, so the map updates automatically when the data changes.
 """
@@ -70,8 +71,10 @@ def plot_campus(campus, graph, ax=None):
 
     ax.set_aspect("equal")
     ax.margins(0.12)
-    ax.set_xlabel("metres east")
-    ax.set_ylabel("metres north")
+    # Positions come from the walking times between buildings, so the map is a schematic
+    # layout of how far apart buildings are, not a surveyed map.
+    ax.set_xlabel("metres (layout from walking times)")
+    ax.set_ylabel("metres")
     ax.grid(alpha=0.2)
     return ax
 
@@ -81,8 +84,8 @@ def plot_route(route, campus, graph, ax=None, title=None):
     ax = plot_campus(campus, graph, ax)
     points = np.array([graph.position(node)[:2] for node in route.path])
     ax.plot(points[:, 0], points[:, 1], color="#1d6fd6", linewidth=3, zorder=6)
-    ax.scatter(*points[0], s=90, color="#2a9d8f", edgecolor="white", zorder=7, label="Start")
-    ax.scatter(*points[-1], s=90, color="#e63946", edgecolor="white", zorder=7, label="End")
+    ax.scatter(*points[0], s=90, color="#2a9d8f", edgecolor="white", zorder=10, label="Start")
+    ax.scatter(*points[-1], s=90, color="#e63946", edgecolor="white", zorder=10, label="End")
 
     # Collect the floor changes in each building, e.g. {'BC': ['1→2', '2→4']}.
     floors = [graph.location(node).floor for node in route.path]
@@ -145,7 +148,7 @@ if __name__ == "__main__":
 
     campus = Campus.from_csv()
     graph = CampusGraph.from_csv()
-    plot_route(route_between(campus, graph, "BU 310", "GN 303"), campus, graph)
+    plot_route(route_between(campus, graph, "BU 714", "GN 213"), campus, graph)
     OUTPUT_DIR.mkdir(exist_ok=True)
     plt.savefig(OUTPUT_DIR / "route_map.png", dpi=120, bbox_inches="tight")
     print("Saved", OUTPUT_DIR / "route_map.png")

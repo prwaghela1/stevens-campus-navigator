@@ -5,7 +5,7 @@ and walking times inside each building. They come from Pratham Waghela's first-h
 buildings from doing classroom rounds for Stevens Classroom Management, where he visited every classroom
 in them. Times are rounded estimates in seconds at a normal walking pace.
 
-Outdoor walking times between buildings were measured separately; see `data_collection.md`.
+Outdoor walking times between buildings are at the end of this file.
 
 Room codes and seat counts come from the Classroom Management classroom list (39 classrooms in these
 five buildings).
@@ -79,3 +79,37 @@ five buildings).
 
 An indoor bridge on floor 2 connects Gateway North and Gateway South. It is near GN 213 and GS 216 and
 takes about 15 s to cross.
+
+## Values filled in where no time was given
+
+A few small times were not stated above, so these reasonable values are used:
+
+| Item | Value |
+| --- | --- |
+| Elevator ride, per floor | 10 s |
+| EAS River St entrance to the elevator | about 15 s |
+| Burchard 111 from the entrance | 5 s |
+| Babbio: walk between the stairs side and the elevator side of a floor | 20 s |
+| Gateway South floor-1 rooms and Gateway North 103 from the entrance | about 15 s |
+
+## Walks between buildings
+
+Building positions and distances were measured on the official Stevens campus map, using the DeBaun
+Athletic Complex field (about 105 m long) for scale. Walking time = map distance x 1.2 (paths and corners)
+at 1.3 m/s, plus time to cross River St or 6th St, rounded to 5 s. Pratham Waghela checked each time
+against walking these routes. Each walk is door to door: Babbio Inside entrance, Burchard River St
+entrance, EAS River St entrance, and the Gateway South and Gateway North front entrances.
+
+| Walk | Map distance | Time |
+| --- | --- | --- |
+| Babbio to Burchard (cross River St) | about 56 m | 65 s |
+| Babbio to EAS (cross River St) | about 82 m | 90 s |
+| Babbio to Gateway South (cross River St) | about 82 m | 90 s |
+| Babbio to Gateway North (cross River St and 6th St) | about 92 m | 110 s |
+| Burchard to EAS | about 48 m | 45 s |
+| Burchard to Gateway South (same block) | about 28 m | 25 s |
+| Burchard to Gateway North (cross 6th St) | about 50 m | 55 s |
+| EAS to Gateway South | about 59 m | 55 s |
+| EAS to Gateway North (cross 6th St) | about 90 m | 95 s |
+| Gateway South to Gateway North, outside (cross 6th St) | about 31 m | 40 s |
+| Gateway bridge, floor 2 | | 15 s |

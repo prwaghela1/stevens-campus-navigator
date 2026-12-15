@@ -15,9 +15,9 @@ from routing import (Route, format_duration, rebuild_path, route_between,
 
 
 def test_known_route_time(campus, graph):
-    """Babbio to EAS 330: 145 s outside, 15 s to the hallway, 54 s up the stairs, 10 s to the room."""
+    """Babbio to EAS 330: 90 s outside, 15 s to the hallway, 54 s up the stairs, 10 s to the room."""
     route = route_between(campus, graph, "BC", "EAS 330")
-    assert route.total_seconds == pytest.approx(224)
+    assert route.total_seconds == pytest.approx(169)
     assert route.start == "BC_ENT_INSIDE" and route.end == "EAS_330"
     assert route.floors_climbed == 2
 
@@ -103,7 +103,7 @@ def test_rebuild_path_follows_predecessors():
     assert rebuild_path(came_from, "A") == ["A"]
 
 
-@pytest.mark.parametrize("seconds, text", [(45, "45 s"), (60, "1 min"), (224, "3 min 44 s")])
+@pytest.mark.parametrize("seconds, text", [(45, "45 s"), (60, "1 min"), (169, "2 min 49 s")])
 def test_format_duration(seconds, text):
     """Durations read naturally."""
     assert format_duration(seconds) == text

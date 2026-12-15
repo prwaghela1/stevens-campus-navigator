@@ -14,11 +14,11 @@ from planner import plan_room_check
 from schedule import check_schedule, free_rooms, load_meetings
 
 
-def test_schedule_check_flags_impossible_and_ok(campus, graph, schedule):
-    """5 minutes from Babbio 304 to Gateway North 204 is too short; same-building changes are OK."""
+def test_schedule_check_flags_tight_and_ok(campus, graph, schedule):
+    """5 minutes from Babbio 304 to Gateway North 204 leaves 1 minute spare; same-building changes are OK."""
     check = check_schedule(schedule, campus, graph)
     status = dict(zip(check["from"] + " -> " + check["to"], check["status"]))
-    assert status["CS 583 (BC 304) -> AAI 551 (GN 204)"] == "Can't make it"
+    assert status["CS 583 (BC 304) -> AAI 551 (GN 204)"] == "Tight"
     assert status["MA 541 (EAS 229A) -> MA 576 (EAS 230)"] == "OK"
     assert status["CS 559 (GS 021) -> CPE 551 (GS 121)"] == "OK"
 

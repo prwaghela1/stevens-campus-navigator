@@ -90,42 +90,38 @@ registered in step 4 below as **"Python 3.14 (campus-nav)"**.
 ## How to install and run (Windows or Mac)
 ### Windows Installation Verification
 
-**Test date:** December 13, 2026
-
-**System:** Windows  
-**Python version:** 3.11.4  
+**Test date:** December 15, 2026  
+**Operating system:** Windows  
+**Environment:** Anaconda (`campus-nav`)  
+**Python version:** 3.14.11  
 **pytest version:** 9.2.0
 
-The project was tested using Python and pytest on Windows.
+The project was successfully installed on Windows using the Conda environment specified in `environment.yml`.
 
-**Test command:**
+**Environment setup:**
 
-`python -m pytest -v`
+```bash
+conda env create -f environment.yml
+conda activate campus-nav
+```
 
-**Result:** All 3 available tests passed successfully.
+**Automated testing:**
 
-The passing tests verify:
-- Support for room codes with letter suffixes.
-- Support for basement room codes.
-- Support for buildings with floor 0.
+```bash
+python -m pytest -v
+```
 
-**Current limitations:**
+**Result:** All 45 tests passed successfully with no failures.
 
-The following files are not yet included in the repository:
+**Jupyter Notebook verification:**
 
-- `data/buildings.csv`
-- `data/locations.csv`
-- `data/connections.csv`
-- `data/room_bookings.csv`
-- `main.ipynb`
+```bash
+jupyter notebook main.ipynb
+```
 
-These files are needed for the complete application and notebook demonstration.
+The notebook was launched using the `Python 3.14 (campus-nav)` kernel.
 
-The Conda-based installation has not been verified because the `conda` command is unavailable in the tested PowerShell environment.
-
-The current README references 34 passing tests, but the repository presently contains only 3 tests.
-
-The complete application should be tested again after the remaining project files become available.
+**Notebook execution result:** All notebook cells executed successfully without unexpected errors.
 
 These steps use Anaconda. If you prefer plain Python, see the pip option at the end of this section.
 

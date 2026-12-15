@@ -6,8 +6,8 @@ Project : Stevens Campus Navigator
 Course  : AAI/CPE/EE 551, Fall 2026, Stevens Institute of Technology
 Team    : Pratham Waghela, Sanat Kandalkar, Joseph Sayers
 
-Coordinates are metres from the Babbio Center entrance, laid out from the
-walking times between buildings (a schematic, not a surveyed map).
+Coordinates are metres east (x) and north (y) of Babbio Center, measured on the
+official Stevens campus map.
 Building outlines are drawn from the positions of the locations inside each
 building, so the map updates automatically when the data changes.
 """
@@ -71,10 +71,8 @@ def plot_campus(campus, graph, ax=None):
 
     ax.set_aspect("equal")
     ax.margins(0.12)
-    # Positions come from the walking times between buildings, so the map is a schematic
-    # layout of how far apart buildings are, not a surveyed map.
-    ax.set_xlabel("metres (layout from walking times)")
-    ax.set_ylabel("metres")
+    ax.set_xlabel("metres east of Babbio Center")
+    ax.set_ylabel("metres north")
     ax.grid(alpha=0.2)
     return ax
 

@@ -1,6 +1,6 @@
 code,name,floors,x,y,lowest_floor
 BC,Babbio Center,4,0.0,0.0,1
-BU,Burchard Building,7,-78.7,78.4,1
-EAS,Edwin A. Stevens Hall,3,-187.5,17.1,1
-GS,Gateway Academic Center South,4,-98.3,238.0,0
-GN,Gateway Academic Center North,4,-98.3,266.8,1
+BU,Burchard Building,7,-54.1,13.9,1
+EAS,Edwin A. Stevens Hall,3,-77.2,-28.2,1
+GS,Gateway Academic Center South,4,-76.1,30.8,0
+GN,Gateway Academic Center North,4,-69.3,60.9,1

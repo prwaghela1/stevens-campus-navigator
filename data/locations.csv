@@ -30,85 +30,85 @@ BC_310,BC,3,room,BC 310,3.0,-3.0
 BC_319,BC,3,room,BC 319,-4.0,-3.0
 BC_320,BC,3,room,BC 320,-3.0,-3.0
 BC_321,BC,3,room,BC 321,-5.0,-3.0
-BU_ENT,BU,1,entrance,Burchard River St entrance,-78.7,78.4
-BU_1_HALL,BU,1,hallway,Burchard floor 1 hallway,-75.7,78.4
-BU_1_STAIRS,BU,1,stairs,Burchard staircase,-74.7,80.4
-BU_1_ELEV,BU,1,elevator,Burchard elevator,-74.7,76.4
-BU_2_HALL,BU,2,hallway,Burchard floor 2 hallway,-75.7,78.4
-BU_2_STAIRS,BU,2,stairs,Burchard staircase,-74.7,80.4
-BU_2_ELEV,BU,2,elevator,Burchard elevator,-74.7,76.4
-BU_3_HALL,BU,3,hallway,Burchard floor 3 hallway,-75.7,78.4
-BU_3_STAIRS,BU,3,stairs,Burchard staircase,-74.7,80.4
-BU_3_ELEV,BU,3,elevator,Burchard elevator,-74.7,76.4
-BU_4_HALL,BU,4,hallway,Burchard floor 4 hallway,-75.7,78.4
-BU_4_STAIRS,BU,4,stairs,Burchard staircase,-74.7,80.4
-BU_4_ELEV,BU,4,elevator,Burchard elevator,-74.7,76.4
-BU_5_HALL,BU,5,hallway,Burchard floor 5 hallway,-75.7,78.4
-BU_5_STAIRS,BU,5,stairs,Burchard staircase,-74.7,80.4
-BU_5_ELEV,BU,5,elevator,Burchard elevator,-74.7,76.4
-BU_6_HALL,BU,6,hallway,Burchard floor 6 hallway,-75.7,78.4
-BU_6_STAIRS,BU,6,stairs,Burchard staircase,-74.7,80.4
-BU_6_ELEV,BU,6,elevator,Burchard elevator,-74.7,76.4
-BU_7_HALL,BU,7,hallway,Burchard floor 7 hallway,-75.7,78.4
-BU_7_STAIRS,BU,7,stairs,Burchard staircase,-74.7,80.4
-BU_7_ELEV,BU,7,elevator,Burchard elevator,-74.7,76.4
-BU_102,BU,1,room,BU 102,-73.7,81.4
-BU_103,BU,1,room,BU 103,-72.7,81.4
-BU_104,BU,1,room,BU 104,-71.7,81.4
-BU_111,BU,1,room,BU 111,-80.7,75.4
-BU_430,BU,4,room,BU 430,-72.7,81.4
-BU_514,BU,5,room,BU 514,-72.7,81.4
-BU_714,BU,7,room,BU 714,-72.7,81.4
-BU_715,BU,7,room,BU 715,-71.7,81.4
-EAS_ENT,EAS,1,entrance,Edwin A. Stevens Hall River St entrance,-187.5,17.1
-EAS_1_HALL,EAS,1,hallway,Edwin A. Stevens Hall floor 1 hallway,-184.5,17.1
-EAS_1_STAIRS,EAS,1,stairs,Edwin A. Stevens Hall River St staircase,-183.5,19.1
-EAS_1_ELEV,EAS,1,elevator,Edwin A. Stevens Hall elevator,-183.5,15.1
-EAS_2_HALL,EAS,2,hallway,Edwin A. Stevens Hall floor 2 hallway,-184.5,17.1
-EAS_2_STAIRS,EAS,2,stairs,Edwin A. Stevens Hall River St staircase,-183.5,19.1
-EAS_2_ELEV,EAS,2,elevator,Edwin A. Stevens Hall elevator,-183.5,15.1
-EAS_3_HALL,EAS,3,hallway,Edwin A. Stevens Hall floor 3 hallway,-184.5,17.1
-EAS_3_STAIRS,EAS,3,stairs,Edwin A. Stevens Hall River St staircase,-183.5,19.1
-EAS_3_ELEV,EAS,3,elevator,Edwin A. Stevens Hall elevator,-183.5,15.1
-EAS_130,EAS,1,room,EAS 130,-189.5,14.1
-EAS_222,EAS,2,room,EAS 222,-181.5,20.1
-EAS_229,EAS,2,room,EAS 229,-180.5,20.1
-EAS_229A,EAS,2,room,EAS 229A,-179.5,20.1
-EAS_230,EAS,2,room,EAS 230,-182.5,20.1
-EAS_231,EAS,2,room,EAS 231,-181.5,20.1
-EAS_329,EAS,3,room,EAS 329,-180.5,20.1
-EAS_330,EAS,3,room,EAS 330,-179.5,20.1
-GS_ENT,GS,1,entrance,Gateway South front entrance,-98.3,238.0
-GS_0_HALL,GS,0,hallway,Gateway South level 0 hallway,-95.3,238.0
-GS_0_STAIRS,GS,0,stairs,Gateway South staircase,-94.3,240.0
-GS_0_ELEV,GS,0,elevator,Gateway South elevator,-94.3,236.0
-GS_1_HALL,GS,1,hallway,Gateway South floor 1 hallway,-95.3,238.0
-GS_1_STAIRS,GS,1,stairs,Gateway South staircase,-94.3,240.0
-GS_1_ELEV,GS,1,elevator,Gateway South elevator,-94.3,236.0
-GS_2_HALL,GS,2,hallway,Gateway South floor 2 hallway,-95.3,238.0
-GS_2_STAIRS,GS,2,stairs,Gateway South staircase,-94.3,240.0
-GS_2_ELEV,GS,2,elevator,Gateway South elevator,-94.3,236.0
-GS_3_HALL,GS,3,hallway,Gateway South floor 3 hallway,-95.3,238.0
-GS_3_STAIRS,GS,3,stairs,Gateway South staircase,-94.3,240.0
-GS_3_ELEV,GS,3,elevator,Gateway South elevator,-94.3,236.0
-GS_021,GS,0,room,GS 021,-93.3,235.0
-GS_024,GS,0,room,GS 024,-92.3,235.0
-GS_025,GS,0,room,GS 025,-91.3,235.0
-GS_121,GS,1,room,GS 121,-93.3,235.0
-GS_122,GS,1,room,GS 122,-92.3,235.0
-GS_123,GS,1,room,GS 123,-91.3,235.0
-GS_216,GS,2,room,GS 216,-93.3,235.0
-GN_ENT,GN,1,entrance,Gateway North entrance,-98.3,266.8
-GN_1_HALL,GN,1,hallway,Gateway North floor 1 hallway,-95.3,266.8
-GN_1_ELEV,GN,1,elevator,Gateway North elevator,-94.3,264.8
-GN_2_HALL,GN,2,hallway,Gateway North floor 2 hallway,-95.3,266.8
-GN_2_ELEV,GN,2,elevator,Gateway North elevator,-94.3,264.8
-GN_3_HALL,GN,3,hallway,Gateway North floor 3 hallway,-95.3,266.8
-GN_3_ELEV,GN,3,elevator,Gateway North elevator,-94.3,264.8
-GN_4_HALL,GN,4,hallway,Gateway North floor 4 hallway,-95.3,266.8
-GN_4_ELEV,GN,4,elevator,Gateway North elevator,-94.3,264.8
-GN_1_STAIRS,GN,1,stairs,Gateway North big staircase,-94.3,268.8
-GN_2_STAIRS,GN,2,stairs,Gateway North big staircase,-94.3,268.8
-GN_103,GN,1,room,GN 103,-93.3,263.8
-GN_204,GN,2,room,GN 204,-92.3,263.8
-GN_213,GN,2,room,GN 213,-91.3,263.8
+BU_ENT,BU,1,entrance,Burchard River St entrance,-54.1,13.9
+BU_1_HALL,BU,1,hallway,Burchard floor 1 hallway,-51.1,13.9
+BU_1_STAIRS,BU,1,stairs,Burchard staircase,-50.1,15.9
+BU_1_ELEV,BU,1,elevator,Burchard elevator,-50.1,11.9
+BU_2_HALL,BU,2,hallway,Burchard floor 2 hallway,-51.1,13.9
+BU_2_STAIRS,BU,2,stairs,Burchard staircase,-50.1,15.9
+BU_2_ELEV,BU,2,elevator,Burchard elevator,-50.1,11.9
+BU_3_HALL,BU,3,hallway,Burchard floor 3 hallway,-51.1,13.9
+BU_3_STAIRS,BU,3,stairs,Burchard staircase,-50.1,15.9
+BU_3_ELEV,BU,3,elevator,Burchard elevator,-50.1,11.9
+BU_4_HALL,BU,4,hallway,Burchard floor 4 hallway,-51.1,13.9
+BU_4_STAIRS,BU,4,stairs,Burchard staircase,-50.1,15.9
+BU_4_ELEV,BU,4,elevator,Burchard elevator,-50.1,11.9
+BU_5_HALL,BU,5,hallway,Burchard floor 5 hallway,-51.1,13.9
+BU_5_STAIRS,BU,5,stairs,Burchard staircase,-50.1,15.9
+BU_5_ELEV,BU,5,elevator,Burchard elevator,-50.1,11.9
+BU_6_HALL,BU,6,hallway,Burchard floor 6 hallway,-51.1,13.9
+BU_6_STAIRS,BU,6,stairs,Burchard staircase,-50.1,15.9
+BU_6_ELEV,BU,6,elevator,Burchard elevator,-50.1,11.9
+BU_7_HALL,BU,7,hallway,Burchard floor 7 hallway,-51.1,13.9
+BU_7_STAIRS,BU,7,stairs,Burchard staircase,-50.1,15.9
+BU_7_ELEV,BU,7,elevator,Burchard elevator,-50.1,11.9
+BU_102,BU,1,room,BU 102,-49.1,16.9
+BU_103,BU,1,room,BU 103,-48.1,16.9
+BU_104,BU,1,room,BU 104,-47.1,16.9
+BU_111,BU,1,room,BU 111,-56.1,10.9
+BU_430,BU,4,room,BU 430,-48.1,16.9
+BU_514,BU,5,room,BU 514,-48.1,16.9
+BU_714,BU,7,room,BU 714,-48.1,16.9
+BU_715,BU,7,room,BU 715,-47.1,16.9
+EAS_ENT,EAS,1,entrance,Edwin A. Stevens Hall River St entrance,-77.2,-28.2
+EAS_1_HALL,EAS,1,hallway,Edwin A. Stevens Hall floor 1 hallway,-74.2,-28.2
+EAS_1_STAIRS,EAS,1,stairs,Edwin A. Stevens Hall River St staircase,-73.2,-26.2
+EAS_1_ELEV,EAS,1,elevator,Edwin A. Stevens Hall elevator,-73.2,-30.2
+EAS_2_HALL,EAS,2,hallway,Edwin A. Stevens Hall floor 2 hallway,-74.2,-28.2
+EAS_2_STAIRS,EAS,2,stairs,Edwin A. Stevens Hall River St staircase,-73.2,-26.2
+EAS_2_ELEV,EAS,2,elevator,Edwin A. Stevens Hall elevator,-73.2,-30.2
+EAS_3_HALL,EAS,3,hallway,Edwin A. Stevens Hall floor 3 hallway,-74.2,-28.2
+EAS_3_STAIRS,EAS,3,stairs,Edwin A. Stevens Hall River St staircase,-73.2,-26.2
+EAS_3_ELEV,EAS,3,elevator,Edwin A. Stevens Hall elevator,-73.2,-30.2
+EAS_130,EAS,1,room,EAS 130,-79.2,-31.2
+EAS_222,EAS,2,room,EAS 222,-71.2,-25.2
+EAS_229,EAS,2,room,EAS 229,-70.2,-25.2
+EAS_229A,EAS,2,room,EAS 229A,-69.2,-25.2
+EAS_230,EAS,2,room,EAS 230,-72.2,-25.2
+EAS_231,EAS,2,room,EAS 231,-71.2,-25.2
+EAS_329,EAS,3,room,EAS 329,-70.2,-25.2
+EAS_330,EAS,3,room,EAS 330,-69.2,-25.2
+GS_ENT,GS,1,entrance,Gateway South front entrance,-76.1,30.8
+GS_0_HALL,GS,0,hallway,Gateway South level 0 hallway,-73.1,30.8
+GS_0_STAIRS,GS,0,stairs,Gateway South staircase,-72.1,32.8
+GS_0_ELEV,GS,0,elevator,Gateway South elevator,-72.1,28.8
+GS_1_HALL,GS,1,hallway,Gateway South floor 1 hallway,-73.1,30.8
+GS_1_STAIRS,GS,1,stairs,Gateway South staircase,-72.1,32.8
+GS_1_ELEV,GS,1,elevator,Gateway South elevator,-72.1,28.8
+GS_2_HALL,GS,2,hallway,Gateway South floor 2 hallway,-73.1,30.8
+GS_2_STAIRS,GS,2,stairs,Gateway South staircase,-72.1,32.8
+GS_2_ELEV,GS,2,elevator,Gateway South elevator,-72.1,28.8
+GS_3_HALL,GS,3,hallway,Gateway South floor 3 hallway,-73.1,30.8
+GS_3_STAIRS,GS,3,stairs,Gateway South staircase,-72.1,32.8
+GS_3_ELEV,GS,3,elevator,Gateway South elevator,-72.1,28.8
+GS_021,GS,0,room,GS 021,-71.1,27.8
+GS_024,GS,0,room,GS 024,-70.1,27.8
+GS_025,GS,0,room,GS 025,-69.1,27.8
+GS_121,GS,1,room,GS 121,-71.1,27.8
+GS_122,GS,1,room,GS 122,-70.1,27.8
+GS_123,GS,1,room,GS 123,-69.1,27.8
+GS_216,GS,2,room,GS 216,-71.1,27.8
+GN_ENT,GN,1,entrance,Gateway North entrance,-69.3,60.9
+GN_1_HALL,GN,1,hallway,Gateway North floor 1 hallway,-66.3,60.9
+GN_1_ELEV,GN,1,elevator,Gateway North elevator,-65.3,58.9
+GN_2_HALL,GN,2,hallway,Gateway North floor 2 hallway,-66.3,60.9
+GN_2_ELEV,GN,2,elevator,Gateway North elevator,-65.3,58.9
+GN_3_HALL,GN,3,hallway,Gateway North floor 3 hallway,-66.3,60.9
+GN_3_ELEV,GN,3,elevator,Gateway North elevator,-65.3,58.9
+GN_4_HALL,GN,4,hallway,Gateway North floor 4 hallway,-66.3,60.9
+GN_4_ELEV,GN,4,elevator,Gateway North elevator,-65.3,58.9
+GN_1_STAIRS,GN,1,stairs,Gateway North big staircase,-65.3,62.9
+GN_2_STAIRS,GN,2,stairs,Gateway North big staircase,-65.3,62.9
+GN_103,GN,1,room,GN 103,-64.3,57.9
+GN_204,GN,2,room,GN 204,-63.3,57.9
+GN_213,GN,2,room,GN 213,-62.3,57.9

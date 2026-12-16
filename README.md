@@ -88,6 +88,7 @@ Built-in modules used: `heapq`, `collections` (`deque`), `datetime`, `re`, `path
 registered in step 4 below as **"Python 3.14 (campus-nav)"**.
 
 ## How to install and run (Windows or Mac)
+
 ### Windows Installation Verification
 
 **Test date:** December 15, 2026  
@@ -261,7 +262,7 @@ All data is in `data/` and was put together by the group for this project. No ou
 | 2   | Two functions                      | `routing.shortest_route()` (A\* search), `schedule.check_schedule()`, `schedule.free_rooms()`, `planner.plan_room_check()`, `campus.parse_room_code()`                                                                                                                                                                                                             |
 | 3   | Two advanced libraries             | pandas (`data_io.read_table`, schedule and free-room tables), NumPy (`graph.position`, `graph.estimate_seconds` for the A\* estimate, `Route.distance_m`), matplotlib (`visualize.py`)                                                                                                                                                                             |
 | 4   | Exceptions and Pytest              | Custom errors in `errors.py`. Handled cases: invalid room code (`InvalidRoomCodeError`), unknown room (`UnknownRoomError`), missing or malformed file (`DataLoadError`), unreachable destination (`NoRouteError`), wrong input type (`TypeError`), bad times in a schedule file. See notebook section 5 and `dashboard.make_handler`. 45 Pytest tests in `tests/`. |
-| 5   | Data I/O                           | Reads six CSV files (`data_io.read_table`, `Campus.from_csv`, `CampusGraph.from_csv`, `schedule.load_meetings`); writes reports (`data_io.write_report`, notebook section 9) and the bookings CSV (`make_sample_bookings.py`).                                                                                                                                                                                      |
+| 5   | Data I/O                           | Reads six CSV files (`data_io.read_table`, `Campus.from_csv`, `CampusGraph.from_csv`, `schedule.load_meetings`); writes reports (`data_io.write_report`, notebook section 9) and the bookings CSV (`make_sample_bookings.py`).                                                                                                                                     |
 | 6   | Loops and if statements            | `for` loops when loading data and checking schedules; `while` loops in `shortest_route`, `reachable_from`, `plan_room_check`, `Route.directions`; `if` statements for validation, accessibility filtering, and status decisions.                                                                                                                                   |
 | 7   | Mutable and immutable types        | Mutable: dict (`CampusGraph.adjacency`), list (`Route.path`), set (`CampusGraph.closed`, visited sets). Immutable: tuple (`Building.position`, `Location` and `Meeting` NamedTuples), str (room codes), int/float (times, floors).                                                                                                                                 |
 | 8   | `__str__` and operator overloading | `__str__` on `Room`, `Floor`, `Building`, `Campus`, `CampusGraph`, `Route`. `Route.__add__` joins routes (notebook section 4); also `__len__`, `__eq__`, `__contains__`.                                                                                                                                                                                           |
@@ -287,7 +288,7 @@ All data is in `data/` and was put together by the group for this project. No ou
 | Rubric item          | How it is addressed                                                                                                                                                                          |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Program correctness  | `test_astar_matches_full_dijkstra` checks every room-to-room route against an exhaustive search; edge cases (closures, bad input, missing files) are tested and shown in notebook section 5. |
-| Code structure       | `main.ipynb` only calls functions; all logic is in 10 modules with one job each.                                                                                                              |
+| Code structure       | `main.ipynb` only calls functions; all logic is in 10 modules with one job each.                                                                                                             |
 | Names and formatting | PEP 8 names (`snake_case` functions, `CapWords` classes, `UPPER_CASE` constants).                                                                                                            |
 | Documentation        | Module headers, docstrings, and comments throughout; this README.                                                                                                                            |
 | Logical flow         | Data loading → graph → routing → features → visualisation → dashboard, each building on the last.                                                                                            |
@@ -302,12 +303,16 @@ All data is in `data/` and was put together by the group for this project. No ou
 
 ## Contributions
 
-| Member          | Main contributions |
-| --------------- | ------------------ |
+| Member          | Main contributions                                                                                                                                                                                                                                         |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Pratham Waghela | Project design and core code (campus classes, graph and A\* routing, schedule check, free rooms, room-check planner, maps, dashboard and its improvements); real classroom list and building layouts; campus data files; main notebook; core tests; README |
-| Sanat Kandalkar | Room codes with a letter suffix (EAS 229A); basement level 0 support (Gateway South); telling outdoor points apart from basement floors in routing and maps; room-code tests; sample student schedule |
-| Joseph Sayers   | Outdoor walking-time estimates and their documentation; accepting full building names (Babbio 104); building-name tests; README data section |
+| Sanat Kandalkar | Room codes with a letter suffix (EAS 229A); basement level 0 support (Gateway South); telling outdoor points apart from basement floors in routing and maps; room-code tests; sample student schedule                                                      |
+| Joseph Sayers   | Outdoor walking-time estimates and their documentation; accepting full building names (Babbio 104); building-name tests; README data section                                                                                                               |
 
-## Project Video
+## Project Demonstration Video
 
-YouTube (unlisted): TODO add link
+The following video demonstrates the functionality of the
+Stevens Campus Navigator, including its user interface,
+navigation features, and campus routing capabilities.
+
+[Watch the Stevens Campus Navigator Demo on YouTube](https://www.youtube.com/watch?v=1cOC-H87IbA)
